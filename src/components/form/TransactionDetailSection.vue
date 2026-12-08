@@ -56,7 +56,7 @@
             </td>
             
             <td class="py-3 pr-2">
-              <input v-model.number="detail.itemPrice" type="number" required placeholder="單價" class="w-full px-2 py-1.5 border rounded outline-none focus:border-lotus-400" />
+              <input v-model.number="detail.itemPrice" type="number" min="0" step="1" required placeholder="單價" class="w-full px-2 py-1.5 border rounded outline-none focus:border-lotus-400" />
             </td>
             
             <td class="py-3 pr-2">
@@ -76,15 +76,15 @@
                 <input 
                   v-model.number="detail.discountRate" 
                   type="number" 
-                  max="1" 
-                  min="0" 
+                  max="1"
+                  min="0.01"
                   step="0.01" 
                   placeholder="如: 0.9 (九折)" 
                   class="w-full px-2 py-1.5 border rounded outline-none focus:border-lotus-400 bg-lotus-50" 
                 />
               </div>
               <div v-else-if="detail.discountType === 'A'">
-                <input v-model.number="detail.discountPrice" type="number" min="0" placeholder="如: 100" class="w-full px-2 py-1.5 border rounded outline-none focus:border-lotus-400 bg-lotus-50" />
+                <input v-model.number="detail.discountPrice" type="number" min="1" step="1" placeholder="如: 100" class="w-full px-2 py-1.5 border rounded outline-none focus:border-lotus-400 bg-lotus-50" />
               </div>
               <div v-else class="text-gray-300 px-2 py-1.5 text-center bg-gray-50 rounded">
                 -
